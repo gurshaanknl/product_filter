@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Dynamic Product Filter</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #eef2ff;
+      margin: 0;
+      padding: 30px;
+    }
+
+    h2 {
+      text-align: center;
+    }
+
+    .filter {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+      max-width: 500px;
+      margin: auto;
+    }
+
+    .card {
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      text-align: center;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+  </style>
+</head>
+
+<body>
+
+  <h2>Dynamic Product Filter</h2>
+
+  <div class="filter">
+    <select id="filter">
+      <option value="all">All Products</option>
+      <option value="electronics">Electronics</option>
+      <option value="clothing">Clothing</option>
+    </select>
+  </div>
+
+  <div class="grid" id="productList"></div>
+
+  <script>
+    const products = [
+      { name: "Laptop", category: "electronics" },
+      { name: "Headphones", category: "electronics" },
+      { name: "T-Shirt", category: "clothing" },
+      { name: "Jeans", category: "clothing" }
+    ];
+
+    const list = document.getElementById("productList");
+    const filter = document.getElementById("filter");
+
+    function showProducts(items) {
+      list.innerHTML = "";
+      items.forEach(item => {
+        list.innerHTML += `<div class="card">${item.name}</div>`;
+      });
+    }
+
+    filter.addEventListener("change", function () {
+      if (filter.value === "all") {
+        showProducts(products);
+      } else {
+        showProducts(products.filter(p => p.category === filter.value));
+      }
+    });
+
+    showProducts(products);
+  </script>
+
+</body>
+</html>
